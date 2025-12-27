@@ -1,0 +1,114 @@
+.authContainer {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--ifm-color-emphasis-100);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.authTabs {
+  display: flex;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.authTab {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--ifm-color-content-secondary);
+  border-bottom: 2px solid transparent;
+}
+
+.authTab:hover {
+  color: var(--ifm-color-primary);
+}
+
+.authTab.activeTab {
+  color: var(--ifm-color-primary);
+  border-bottom: 2px solid var(--ifm-color-primary);
+}
+
+.error {
+  color: #e34a4f;
+  background-color: rgba(227, 74, 79, 0.1);
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #e34a4f;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup {
+  margin-bottom: 1rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: var(--ifm-color-content);
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 2px rgba(37, 194, 160, 0.2);
+}
+
+.submitButton {
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.userInfo {
+  text-align: center;
+}
+
+.userInfo h3 {
+  margin-top: 0;
+  color: var(--ifm-color-primary);
+}
+
+.signOutButton {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 500px) {
+  .authContainer {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .authTabs {
+    flex-direction: column;
+  }
+
+  .authTab {
+    text-align: center;
+    border-bottom: none;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .authTab.activeTab {
+    border-left: 4px solid var(--ifm-color-primary);
+  }
+}

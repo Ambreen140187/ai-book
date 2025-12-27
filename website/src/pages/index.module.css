@@ -1,0 +1,91 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem;
+  }
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.features {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.featureImage {
+  height: 200px;
+  width: 200px;
+}
+
+.chatbotSection {
+  padding: 4rem 0;
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.chatbotSection h2 {
+  color: var(--ifm-color-primary);
+}
+
+@media screen and (max-width: 996px) {
+  .chatbotSection {
+    padding: 2rem 0;
+  }
+}
+
+/* Language toggle styles */
+.languageToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
+.languageButton {
+  background: transparent;
+  border: 1px solid var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.languageButton:hover {
+  background-color: var(--ifm-color-primary);
+  color: white;
+}
+
+.languageButton.active {
+  background-color: var(--ifm-color-primary);
+  color: white;
+}
+
+.languageButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.languageSeparator {
+  color: var(--ifm-color-emphasis-500);
+}

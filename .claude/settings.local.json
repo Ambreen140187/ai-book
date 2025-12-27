@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install --save-dev typescript @types/node @types/react @types/react-helmet @docusaurus/module-type-aliases @docusaurus/types)",
+      "Bash(npm update @docusaurus/core @docusaurus/preset-classic @docusaurus/mdx-loader @docusaurus/types --legacy-peer-deps)",
+      "Bash(touch websitesrccsscustom.css)",
+      "Bash(touch websitesrcpagesindex.js)",
+      "Bash(touch websitesrcpagesindex.module.css)",
+      "Bash(npm install -D tailwindcss postcss autoprefixer)",
+      "Bash(npx tailwindcss init -p)",
+      "Bash(npm update @mdx-js/react --legacy-peer-deps)",
+      "Bash(npm install --save-dev @docusaurus/plugin-ideal-image --legacy-peer-deps)",
+      "Bash(npm install -g lighthouse)",
+      "Bash(npm run build)",
+      "Bash(npm install @mdx-js/react@^3.0.0 --legacy-peer-deps)",
+      "Bash(npm install --save-dev @tailwindcss/postcss --legacy-peer-deps)",
+      "Bash(npx prettier --check \"src/css/custom.css\")",
+      "Bash(npm install --save-dev @tailwindcss/forms @tailwindcss/typography @tailwindcss/aspect-ratio --legacy-peer-deps)",
+      "Bash(curl -s http://localhost:3003/ur/docs/ch1)",
+      "Bash(curl -s http://localhost:3003/docs/ch1)",
+      "Bash(curl -s http://localhost:3006/ur/about)",
+      "Bash(curl -s http://localhost:3008/ur/)",
+      "Bash(curl -s http://localhost:3000/ur/)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s http://localhost:3000/docs/intro)",
+      "Bash(curl -s http://localhost:3000/ur/docs/intro)",
+      "Bash(node .claude/skills/sp-implements.js)"
+    ]
+  }
+}

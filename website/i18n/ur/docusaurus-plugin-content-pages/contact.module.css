@@ -1,0 +1,94 @@
+.contactHeader {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.contactInfo {
+  padding: 4rem 0;
+  background-color: #f9fafb;
+}
+
+.contactInfo h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+.contactInfo p {
+  text-align: center;
+  color: #4b5563;
+  margin-bottom: 3rem;
+}
+
+.contactFormContainer {
+  padding: 2rem 0;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.contactForm {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.contactForm .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.contactForm label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.submitButton {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.125rem;
+}
+
+.successAlert {
+  margin-bottom: 1.5rem;
+}
+
+.errorAlert {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 996px) {
+  .contactHeader {
+    padding: 2rem 0;
+  }
+
+  .contactInfo {
+    padding: 2rem 0;
+  }
+
+  .contactForm {
+    padding: 1.5rem;
+  }
+}

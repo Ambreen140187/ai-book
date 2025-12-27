@@ -1,0 +1,8 @@
+{
+  "skills": {
+    "sp.implements": {
+      "file": ".claude/skills/sp-implements.js",
+      "description": "Show what features are implemented in Claude Code"
+    }
+  }
+}

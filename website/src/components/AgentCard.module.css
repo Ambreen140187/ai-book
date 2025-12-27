@@ -1,0 +1,113 @@
+.agentCard {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  background-color: var(--ifm-color-emphasis-100);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+}
+
+.agentCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  border-color: var(--ifm-color-primary);
+}
+
+.agentCard:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.agentIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  align-self: flex-start;
+}
+
+.agentTitle {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.agentRole {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-content);
+  font-size: 0.9rem;
+}
+
+.agentDescription {
+  margin: 0;
+  color: var(--ifm-color-content-secondary);
+  line-height: 1.5;
+  font-size: 0.9rem;
+  flex-grow: 2;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 640px) {
+  .agentCard {
+    padding: 0.875rem;
+    margin: 0.75rem 0;
+    min-height: 130px;
+  }
+
+  .agentIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .agentTitle {
+    font-size: 1rem;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .agentRole {
+    font-size: 0.85rem;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .agentDescription {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .agentCard {
+    padding: 1.125rem;
+    min-height: 135px;
+  }
+
+  .agentIcon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  .agentTitle {
+    font-size: 1.15rem;
+  }
+
+  .agentDescription {
+    font-size: 0.9rem;
+  }
+}

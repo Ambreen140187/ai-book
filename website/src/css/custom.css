@@ -1,0 +1,789 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for AI-Native Book */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* RTL support for Urdu */
+html[dir="rtl"] body {
+  font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL-specific styles */
+html[dir="rtl"] .navbar {
+  text-align: right;
+}
+
+html[dir="rtl"] .menu {
+  text-align: right;
+}
+
+html[dir="rtl"] .pagination-nav {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .pagination-nav__link--prev .pagination-nav__sublabel {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .pagination-nav__link--next .pagination-nav__sublabel {
+  flex-direction: row-reverse;
+}
+
+/* Proper RTL for glossary and other content */
+html[dir="rtl"] .glossary-term {
+  text-align: right;
+}
+
+html[dir="rtl"] .glossary-definition {
+  text-align: right;
+}
+
+/* RTL support for agent cards */
+html[dir="rtl"] .agent-card {
+  text-align: right;
+}
+
+/* RTL support for image captions */
+html[dir="rtl"] .image-caption {
+  text-align: center; /* Center for aesthetic balance in RTL */
+}
+
+/* Responsive and accessible images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure images have proper alt text and are accessible */
+img[alt] {
+  border: 1px solid var(--ifm-color-emphasis-300);
+}
+
+/* Responsive images in docs */
+.markdown img {
+  margin: 1rem 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Accessible image focus states */
+img:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Ensure decorative images have empty alt attributes */
+img[alt=""] {
+  border: none;
+  box-shadow: none;
+}
+
+/* Responsive image containers */
+.image-container {
+  width: 100%;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Figure and figcaption styling */
+figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ifm-color-content-secondary);
+  font-style: italic;
+}
+
+/* Light/Dark mode utilities */
+html {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+html[data-theme='light'] {
+  background-color: white;
+  color: #111827;
+}
+
+html[data-theme='dark'] {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Dark mode specific styles */
+html[data-theme='dark'] .gradient-highlight {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Glassmorphism for cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.glass-card-dark {
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Glassmorphism for sections */
+.glass-section {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.glass-section-dark {
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+/* Glassmorphism for navigation */
+.glass-navbar {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.glass-navbar-dark {
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+/* Gradient utilities */
+.gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+  border: none;
+  color: white;
+}
+
+.gradient-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.gradient-button:active {
+  transform: translateY(0);
+}
+
+/* Additional gradient button variants */
+.gradient-button-accent {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gradient-button-accent:hover {
+  box-shadow: 0 10px 25px rgba(240, 147, 251, 0.4);
+}
+
+/* Gradient highlights */
+.gradient-highlight {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+  background: white;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* Consistent spacing */
+.spacing-container {
+  padding: 1rem 1.5rem 2rem;
+}
+
+.spacing-card {
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+/* Consistent padding and margin utilities */
+.padding-sm { padding: 0.5rem 0.75rem 1rem; }
+.padding-md { padding: 1rem 1.25rem 1.5rem; }
+.padding-lg { padding: 1.5rem 2rem 2.5rem; }
+
+.margin-sm { margin: 0.5rem 0.75rem 1rem; }
+.margin-md { margin: 1rem 1.25rem 1.5rem; }
+.margin-lg { margin: 1.5rem 2rem 2.5rem; }
+
+/* Consistent responsive padding */
+.padding-responsive {
+  padding: 1rem 1.25rem 1.5rem 2rem 2.5rem;
+}
+
+.margin-responsive {
+  margin: 1rem 1.25rem 1.5rem 2rem 2.5rem;
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.section-margin {
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Card spacing */
+.card-padding {
+  padding: 1rem 1.25rem 1.5rem 1.75rem;
+}
+
+.card-margin {
+  margin: 1rem 1.25rem 1.5rem 1.75rem;
+}
+
+/* Agent card styles */
+.agent-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.agent-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  border-color: var(--ifm-color-primary);
+}
+
+.agent-card:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.agent-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  align-self: flex-start;
+}
+
+.agent-title {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.agent-description {
+  margin: 0;
+  color: var(--ifm-color-content-secondary);
+  line-height: 1.5;
+  font-size: 0.9rem;
+  flex-grow: 2;
+}
+
+.agent-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Agent card hover effects */
+.agent-card:hover .agent-icon {
+  transform: scale(1.1);
+}
+
+/* Agent card variants */
+.agent-card-light {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.agent-card-dark {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.agent-card-glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.agent-card-glass-dark {
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Responsive images */
+.responsive-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Glossary styles */
+.glossary-term {
+  font-weight: bold;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.glossary-definition {
+  margin-top: 0.25rem;
+  font-style: italic;
+  color: #4b5563;
+}
+
+.glossary-item {
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.glossary-container {
+  margin: 1rem 0;
+}
+
+/* Mobile-first responsive improvements */
+/* Base mobile styles */
+@media (max-width: 640px) {
+  /* Adjust font sizes for better mobile readability */
+  html {
+    font-size: 14px;
+  }
+
+  /* Navigation improvements */
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar__items {
+    gap: 0.5rem;
+  }
+
+  .navbar__item,
+  .navbar__link {
+    font-size: 0.875rem;
+  }
+
+  /* Header and hero section */
+  .hero__title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  /* Card improvements for mobile */
+  .agent-card,
+  .glass-card,
+  .glossary-item {
+    padding: 1rem;
+    margin: 0.75rem 0;
+  }
+
+  .agent-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .agent-title {
+    font-size: 1rem;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .agent-description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  /* Button improvements for touch targets */
+  .button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Spacing adjustments */
+  .section-padding {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .margin-sm { margin: 0.375rem; }
+  .margin-md { margin: 0.75rem; }
+  .margin-lg { margin: 1rem; }
+
+  .padding-sm { padding: 0.75rem; }
+  .padding-md { padding: 1rem; }
+  .padding-lg { padding: 1.25rem; }
+
+  /* Table of Contents for mobile */
+  .table-of-contents {
+    font-size: 0.875rem;
+  }
+
+  .table-of-contents__link,
+  .table-of-contents__item {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Search and form elements */
+  .search-bar,
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+  }
+
+  /* Footer improvements */
+  .footer {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .footer__title {
+    font-size: 1rem;
+  }
+
+  .footer__link-item {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  /* Improved touch targets for navigation */
+  .menu__link,
+  .dropdown__link {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* Better mobile typography */
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+  h4 { font-size: 1rem; }
+
+  p { font-size: 0.875rem; line-height: 1.6; }
+
+  /* Mobile-specific image adjustments */
+  .responsive-image {
+    max-height: 16rem;
+    object-fit: contain;
+  }
+
+  /* Mobile navigation menu */
+  .navbar-sidebar__item {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Mobile glossary adjustments */
+  .glossary-term {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .glossary-definition {
+    font-size: 0.85rem;
+  }
+
+  /* Mobile chat interface improvements */
+  .chat-container {
+    padding: 0.75rem;
+  }
+
+  .chat-message {
+    padding: 0.75rem;
+    max-width: 90%;
+  }
+
+  .chat-input {
+    padding: 0.75rem;
+  }
+
+  .chat-button {
+    min-height: 44px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .agent-card,
+  .glass-card {
+    padding: 1.25rem;
+  }
+
+  .section-padding {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+/* Touch device specific improvements */
+@media (hover: none) and (pointer: coarse) {
+  /* Increase touch target sizes on touch devices */
+  .button,
+  .pagination-nav__link,
+  .menu__link,
+  .navbar__link {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Reduce hover effects on touch devices since they're not applicable */
+  .button:hover,
+  .agent-card:hover {
+    transform: none;
+  }
+
+  /* Better focus indicators for touch devices */
+  .button:focus,
+  .menu__link:focus,
+  .navbar__link:focus {
+    outline: 4px solid #93c5fd;
+    outline-offset: 2px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass,
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--ifm-color-emphasis-800);
+  }
+
+  html[data-theme='dark'] .glass,
+  html[data-theme='dark'] .glass-dark {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid var(--ifm-color-emphasis-200);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+
+  .agent-card,
+  .button {
+    transition: none;
+  }
+
+  .agent-card:hover .agent-icon {
+    transform: none;
+  }
+}
+
+/* Performance optimizations */
+/* Optimize rendering for mobile */
+@media (max-width: 768px) {
+  .agent-card,
+  .glass-card,
+  .glossary-item {
+    will-change: transform;
+  }
+
+  /* Optimize for smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Optimize image loading */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
+}
+
+/* Optimize for faster rendering of interactive elements */
+.button,
+.agent-card,
+.menu__link,
+.navbar__link {
+  will-change: auto;
+}
+
+/* Optimize glassmorphism for performance on mobile */
+@media (max-width: 768px) {
+  .glass,
+  .glass-dark {
+    /* Fallback to simpler backgrounds on mobile to improve performance */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Reduce blur intensity on mobile devices for better performance */
+  html[data-theme='dark'] .glass,
+  html[data-theme='dark'] .glass-dark {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+/* Optimize animations for performance */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass, .glass-dark {
+    will-change: backdrop-filter;
+  }
+}
+
+/* Optimize layout shifts */
+img,
+video,
+iframe {
+  aspect-ratio: auto;
+}
+
+/* Optimize for faster page loads */
+.loading-lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100px;
+}
+
+/* Optimize for better perceived performance */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

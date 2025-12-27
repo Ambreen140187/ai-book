@@ -1,0 +1,104 @@
+.bookContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.chapterProgress {
+  height: 4px;
+  background-color: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 1rem 0;
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+}
+
+.chapterProgressBar {
+  height: 100%;
+  background-color: var(--ifm-color-primary);
+  transition: width 0.3s ease;
+}
+
+.bookLayout {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.toc {
+  flex: 0 0 250px;
+  background-color: var(--ifm-color-emphasis-100);
+  padding: 1.5rem;
+  border-radius: 8px;
+  align-self: flex-start;
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.toc h3 {
+  margin-top: 0;
+  color: var(--ifm-color-primary);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding-bottom: 0.5rem;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc li {
+  margin-bottom: 0.5rem;
+}
+
+.toc a {
+  display: block;
+  padding: 0.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.toc a:hover {
+  background-color: var(--ifm-color-emphasis-200);
+}
+
+.toc .activeLink {
+  background-color: var(--ifm-color-primary);
+  color: white !important;
+  font-weight: bold;
+}
+
+.bookContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.bookIntro {
+  text-align: center;
+  padding: 2rem;
+}
+
+.bookIntro h1 {
+  color: var(--ifm-color-primary);
+}
+
+@media (max-width: 996px) {
+  .bookLayout {
+    flex-direction: column;
+  }
+
+  .toc {
+    flex: none;
+    order: 2;
+    margin-top: 2rem;
+  }
+
+  .chapterProgress {
+    top: 100px;
+  }
+}

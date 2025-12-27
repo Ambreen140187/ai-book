@@ -1,0 +1,30 @@
+.aboutHeader {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.features {
+  padding: 4rem 0;
+  background-color: #f9fafb;
+}
+
+.features h3 {
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.features p {
+  color: #4b5563;
+}
+
+@media (max-width: 996px) {
+  .aboutHeader {
+    padding: 2rem 0;
+  }
+
+  .features {
+    padding: 2rem 0;
+  }
+}
